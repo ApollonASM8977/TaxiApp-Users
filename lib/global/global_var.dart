@@ -1,10 +1,16 @@
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+/*
 
-String userName = "";
+  String userName = "";
 
-String googleMapKey = "REMOVED_GOOGLE_KEY";
+  String googleMapKey = "REMOVED_GOOGLE_KEY";
 
-const CameraPosition googlePlexInitialPosition = CameraPosition(
-  target: LatLng(37.42796133580664, -122.085749655962),
-  zoom: 14.4746,
-);
+  const CameraPosition googlePlexInitialPosition = CameraPosition(
+    target: LatLng(37.42796133580664, -122.085749655962),
+    zoom: 14.4746,
+  );
+
+*/
+class GlobalVar {
+  static const String googleMapsApiKey =
+      'REMOVED_GOOGLE_KEY';
+}
