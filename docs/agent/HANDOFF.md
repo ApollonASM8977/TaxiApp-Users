@@ -28,5 +28,7 @@ Dernière mise à jour : 01/12/2026 (nettoyage de sécurité).
     2024-09 → 2026-04) ; n°2 : Maps (2024-09-30) ; n°3 : Maps (2024-09 → 2026-04).
   - **Sur tout autre ordinateur** : supprimer le dossier du dépôt et le recloner (ne jamais pousser depuis un ancien clone).
   - Le code vient du dépôt public `Christoff11/Taxi_users-git` (autre compte) : seule la révocation protège vraiment.
-  - Vérifié : `flutter analyze` (Flutter 3.50.1) identique avant/après, 0 erreur. Pas vérifié : build Android, `flutter test`.
+  - Vérifié : `flutter analyze` (Flutter 3.50.1) identique avant/après, 0 erreur ; `flutter test` vert : le test modèle « compteur »
+    (qui échouait depuis le premier commit, l'appli n'a pas de compteur) est remplacé par `test/global_var_test.dart` (clé Maps vide sans
+    `--dart-define`, lue avec). Pas vérifié : build Android (pas de SDK Android sur le mini-PC ; Flutter a été désinstallé ensuite).
 - Corriger ce que le rapport signale.
