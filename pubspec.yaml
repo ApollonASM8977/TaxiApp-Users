@@ -31,7 +31,7 @@ dependencies:
   flutter:
     sdk: flutter
   country_code_picker: ^3.0.0
-  connectivity_plus: ^6.0.3
+  connectivity_plus: ^7.3.2
   firebase_core:
   firebase_auth:
   firebase_database:
