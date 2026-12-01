@@ -34,7 +34,7 @@ dependencies:
   connectivity_plus: ^6.0.3
   firebase_core:
   firebase_auth:
-  firebase_database:
+  firebase_database: 11.3.10
   firebase_storage:
   google_maps_flutter: ^2.2.1
   geolocator: ^9.0.2
