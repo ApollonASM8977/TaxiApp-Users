@@ -4,7 +4,7 @@ Généré le 2026-12-01 par `security-kit/security_report.py` depuis GitHub (`Ap
 
 | Contrôle | État |
 |---|---|
-| Scan commun (gitleaks, OSV-Scanner, Semgrep) | 9 secret(s), 0 dépendance(s) vulnérable(s), 0 constat(s) de code (failure, `stg` `83e7476`, le 2026-12-01) : https://github.com/ApollonASM8977/TaxiApp-Users/actions/runs/46727717769 |
+| Scan commun (gitleaks, OSV-Scanner, Semgrep) | 9 secret(s), 0 dépendance(s) vulnérable(s), 0 constat(s) de code (failure, `stg` `fb817c0`, le 2026-12-01) : https://github.com/ApollonASM8977/TaxiApp-Users/actions/runs/46729331185 |
 | Alertes Dependabot | 0 ouverte(s) |
 | Alertes CodeQL (code scanning) | non activé (ou payant pour ce dépôt privé) |
 | Alertes secret scanning de GitHub | 3 ouverte(s) : high 3 |
