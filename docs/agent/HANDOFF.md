@@ -21,7 +21,12 @@ Dernière mise à jour : 01/12/2026 (nettoyage de sécurité).
     manifeste ; côté Dart `String.fromEnvironment('MAPS_API_KEY')` avec `--dart-define`. README à jour.
   - Historique réécrit avec git filter-repo dans une copie à part (`~/cleanup-repos/TaxiApp-Users`), sauvegarde miroir
     `~/backup-repos/TaxiApp-Users-2026-12-01.git` : toute chaîne `AIza…` remplacée par `REMOVED_GOOGLE_KEY`,
-    `google-services.json` retiré de tous les commits. **Rien n'est poussé avant l'accord du propriétaire** (push --force).
+    `google-services.json` retiré de tous les commits. **Poussé le 01/12/2026** sur l'accord « Yes, with main fixed » (conseil D-001) : `main` = `stg` =
+    `security-cleanup` (`09dcdaa`) ; vérifié sur un clone neuf de GitHub : aucune chaîne `AIza…`, gitleaks 0 (19 commits), scans verts.
   - **Au propriétaire** : supprimer ou restreindre les 3 clés dans Google Cloud Console (elles restent valides tant qu'elles
-    ne sont pas révoquées, même après la purge : clones, forks et caches existants).
+    ne sont pas révoquées, même après la purge : clones, forks et caches existants). Clé n°1 : Firebase (`google-services.json`,
+    2024-09 → 2026-04) ; n°2 : Maps (2024-09-30) ; n°3 : Maps (2024-09 → 2026-04).
+  - **Sur tout autre ordinateur** : supprimer le dossier du dépôt et le recloner (ne jamais pousser depuis un ancien clone).
+  - Le code vient du dépôt public `Christoff11/Taxi_users-git` (autre compte) : seule la révocation protège vraiment.
+  - Vérifié : `flutter analyze` (Flutter 3.50.1) identique avant/après, 0 erreur. Pas vérifié : build Android, `flutter test`.
 - Corriger ce que le rapport signale.
