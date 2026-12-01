@@ -37,7 +37,7 @@ lib/
 ├── pages/
 │   └── home_page.dart               # Map screen + location + search
 ├── global/
-│   ├── global_var.dart.example      # API key placeholder (see setup)
+│   ├── global_var.dart              # Maps key read from --dart-define (see setup)
 │   └── SettingsPage.dart
 ├── methods/
 │   └── common_methods.dart          # Shared utilities
@@ -54,26 +54,45 @@ lib/
 - Create a Firebase project at [console.firebase.google.com](https://console.firebase.google.com)
 - Enable **Phone Authentication**
 - Enable **Realtime Database** and **Storage**
-- Download `google-services.json` ↑ place it in `android/app/`
+- Download your `google-services.json` and place it in `android/app/` (ignored by Git).
+  `android/app/google-services.example.json` shows the expected shape with fake values.
 
 ### 2. Google Maps API Key
 
-Create `lib/global/global_var.dart` :
+The key is never written in a committed file. Restrict it in Google Cloud Console (Android app + package name,
+Maps SDK and Places API only).
 
-```dart
-class GlobalVar {
-  static const String googleMapsApiKey = 'YOUR_GOOGLE_MAPS_API_KEY';
-}
-```
+- **Android (map)**: add one line to `android/local.properties` (ignored by Git):
 
-> ⚠️ **Never commit your real API keys.** Both `google-services.json` and `global_var.dart` are in `.gitignore`.
+  ```properties
+  MAPS_API_KEY=your-key
+  ```
+
+  `android/app/build.gradle` passes it to `AndroidManifest.xml` (`${MAPS_API_KEY}`).
+- **Dart (places search)**: give it at build time:
+
+  ```bash
+  flutter run --dart-define=MAPS_API_KEY=your-key
+  ```
+
+  `lib/global/global_var.dart` reads it with `String.fromEnvironment('MAPS_API_KEY')`.
 
 ### 3. Run
 
 ```bash
 flutter pub get
-flutter run
+flutter run --dart-define=MAPS_API_KEY=your-key
 ```
+
+---
+
+## 🔐 Security
+
+- No API key or Firebase configuration in the repository: `google-services.json`, `GoogleService-Info.plist` and
+  `local.properties` are ignored by Git; the Maps key comes from `local.properties` and `--dart-define`.
+- The Git history was cleaned of the keys committed in 2024 (git filter-repo). A key that was ever public is treated
+  as compromised: revoked in Google Cloud Console, never reused.
+- Every push is scanned by gitleaks, OSV-Scanner and Semgrep (`.github/workflows/security.yml`).
 
 ---
 

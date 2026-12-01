@@ -39,11 +39,11 @@
             android:value="2"
             />
 
-        <!-- ⚠ Replace YOUR_GOOGLE_MAPS_API_KEY with your own key from Google Cloud Console.
-             Add it to android/local.properties (gitignored) and reference it here. -->
+        <!-- Google Maps key, filled in at build time from MAPS_API_KEY in android/local.properties
+             (ignored by Git; see README). Never write the key here. -->
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="YOUR_GOOGLE_MAPS_API_KEY"
+            android:value="${MAPS_API_KEY}"
             />
     </application>
     <!-- Required to query activities that can process text, see:

@@ -42,8 +42,7 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
-# Sensitive files — API keys & Firebase config (never commit these)
+# Sensitive files — API keys & Firebase config (never commit these; templates: *.example.json)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
 android/local.properties
-lib/global/global_var.dart
