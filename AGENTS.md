@@ -8,7 +8,7 @@
 - **Category**: Personnel; public repository: nothing private may be written in it (no secret, no private matter).
 - **Stack**: Flutter 3, Dart 3, Firebase (Auth, database, Storage), Google Maps.
 - **Install, run, test**:
-  - `flutter pub get`, `flutter run --dart-define=MAPS_API_KEY=<key>`; `flutter test` (widget test in `test/`) and `flutter analyze` before pushing.
+  - `flutter pub get`, `flutter run --dart-define=MAPS_API_KEY=<key>`; `flutter test` (`test/global_var_test.dart`: no Maps key in the code) and `flutter analyze` before pushing.
   - Keys never in a committed file: `android/app/google-services.json` (template `google-services.example.json`), `ios/Runner/GoogleService-Info.plist` and `android/local.properties` (line `MAPS_API_KEY=`) are ignored by Git; Dart reads the Maps key with `String.fromEnvironment('MAPS_API_KEY')`.
 - **Branches**: work and test on `stg`; `main` is production and only receives work the owner has validated, merged from `stg` on the owner's OK. A push to `main` deploys: nothing.
 - **Security scan**: `.github/workflows/security.yml` calls the shared kit `ApollonASM8977/security-kit` (gitleaks on the whole history, OSV-Scanner, Semgrep; read-only, pinned by commit) on every push to `stg` and `main`, every pull request, by hand, and on Mondays once the file is on the default branch; it fails when a secret is found. `.github/dependabot.yml` opens monthly update pull requests to `stg` (active only from the default branch). Report: `docs/agent/SECURITY_REPORT.md`, regenerated with `python security_report.py --only TaxiApp-Users` from the security-kit folder.
