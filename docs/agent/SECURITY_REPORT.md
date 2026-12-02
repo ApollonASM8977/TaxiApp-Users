@@ -1,10 +1,10 @@
 # Rapport de sécurité
 
-Généré le 2026-12-01 par `security-kit/security_report.py` depuis GitHub (`ApollonASM8977/TaxiApp-Users`). Ne pas modifier à la main : relancer le script.
+Généré le 2026-12-02 par `security-kit/security_report.py` depuis GitHub (`ApollonASM8977/TaxiApp-Users`). Ne pas modifier à la main : relancer le script.
 
 | Contrôle | État |
 |---|---|
-| Scan commun (gitleaks, OSV-Scanner, Semgrep) | 0 secret(s), 0 dépendance(s) vulnérable(s), 0 constat(s) de code (success, `stg` `3b3342c`, le 2026-12-01) : https://github.com/ApollonASM8977/TaxiApp-Users/actions/runs/46765080328 |
+| Scan commun (gitleaks, OSV-Scanner, Semgrep) | 0 secret(s), 0 dépendance(s) vulnérable(s), 0 constat(s) de code, 3 constat(s) mobile(s) (success, `stg` `070775d`, le 2026-12-02) : https://github.com/ApollonASM8977/TaxiApp-Users/actions/runs/46859032709 |
 | Alertes Dependabot | 0 ouverte(s) |
 | Alertes CodeQL (code scanning) | non activé (ou payant pour ce dépôt privé) |
 | Alertes secret scanning de GitHub | 3 ouverte(s) : high 3 |
