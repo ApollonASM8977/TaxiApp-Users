@@ -15,4 +15,4 @@ permissions:
 
 jobs:
   scan:
-    uses: ApollonASM8977/security-kit/.github/workflows/scan.yml@68a988d929f2a6460e84ff7b6f0eeedd99f7c7db # stg, rollout of 2026-12-01
+    uses: ApollonASM8977/security-kit/.github/workflows/scan.yml@f43c0b1eab40d80943f2baba342b6ac7e34eba38 # v1.1.0 (adds the mobile app checks)
